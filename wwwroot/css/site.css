@@ -1,0 +1,32 @@
+body {
+    background-color: #f8f9fa;
+}
+
+/* Navbar brand styling */
+.navbar-brand {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* Page heading */
+h2 {
+    color: #343a40;
+    font-weight: 600;
+}
+
+/* Table styling */
+.table {
+    background-color: white;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+/* Buttons spacing */
+.btn {
+    margin-right: 5px;
+}
+
+/* Footer styling */
+footer {
+    font-size: 14px;
+}

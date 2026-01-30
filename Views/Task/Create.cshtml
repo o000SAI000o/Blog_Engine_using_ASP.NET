@@ -1,0 +1,22 @@
+@model ASP_Task_Manager.Models.TaskItem
+
+<h2>Create Task</h2>
+
+<form method="post">
+
+    <input asp-for="Title" placeholder="Title"/><br/>
+    <input asp-for="Description" placeholder="Description"/><br/>
+    <input type="checkbox" asp-for="isCompleted"/> Completed <br/>
+    
+    <div class="mb-3">
+        <label>Priority</label>
+        <select asp-for="Priority" class="form-control">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+            <option>Severe</option>
+        </select>
+    </div>
+
+    <button type="submit">Save</button>
+</form>

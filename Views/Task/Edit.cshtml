@@ -1,0 +1,14 @@
+@model ASP_Task_Manager.Models.TaskItem
+
+<h2>Edit Task</h2>
+
+<form method="post">
+
+    <input type="hidden" asp-for="Id"/>
+
+    <input asp-for="Title"/><br/>
+    <input asp-for="Description"/><br/>
+    <input type="checkbox" asp-for="isCompleted"/> Completed <br/>
+
+    <button type="submit">Update</button>
+</form>

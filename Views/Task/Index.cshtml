@@ -1,0 +1,104 @@
+@model List<ASP_Task_Manager.Models.TaskItem>
+
+<h2 class="mb-3">Task Manager</h2>
+
+<div class="mb-3">
+    <a class="btn btn-primary" href="/Task/Create">+ Add New Task</a>
+</div>
+
+<div class="mb-3">
+    <a class="btn btn-outline-dark btn-sm" href="/Task/Index">All</a>
+    <a class="btn btn-outline-success btn-sm" href="/Task/Completed">Completed</a>
+    <a class="btn btn-outline-warning btn-sm" href="/Task/Pending">Pending</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <!-- Draggable Table Body -->
+    <tbody id="taskTable">
+@foreach(var t in Model.OrderBy(t => t.OrderIndex))
+{
+        <tr draggable="true" data-id="@t.Id">
+            <td>@t.Title</td>
+            <td>@t.Description</td>
+
+            <td>
+                @if(t.isCompleted)
+                {
+                    <span class="badge bg-success">Completed</span>
+                }
+                else
+                {
+                    <span class="badge bg-warning text-dark">Pending</span>
+                }
+            </td>
+
+            <td>
+                <span class="badge 
+                    @(t.Priority == "High" ? "bg-danger" :
+                      t.Priority == "Severe" ? "bg-dark" :
+                      t.Priority == "Medium" ? "bg-warning text-dark" :
+                      "bg-info")">
+                    @t.Priority
+                </span>
+            </td>
+
+            <td>
+                <a href="/Task/Edit/@t.Id">Edit</a> |
+                <a href="/Task/Delete/@t.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+<!-- ================= Drag & Drop Script ================= -->
+
+<script>
+let draggedRow = null;
+
+document.querySelectorAll("#taskTable tr").forEach(row => {
+
+    row.addEventListener("dragstart", function () {
+        draggedRow = this;
+    });
+
+    row.addEventListener("dragover", function (e) {
+        e.preventDefault();
+        const target = e.target.closest("tr");
+        if (target && target !== draggedRow) {
+            target.parentNode.insertBefore(draggedRow, target.nextSibling);
+        }
+    });
+
+    row.addEventListener("drop", function () {
+        updateOrderOnServer();
+    });
+});
+
+function updateOrderOnServer() {
+    let orderData = [];
+
+    document.querySelectorAll("#taskTable tr").forEach((row, index) => {
+        orderData.push({
+            id: parseInt(row.getAttribute("data-id")),
+            orderIndex: index + 1
+        });
+    });
+
+    fetch('/Task/UpdateOrder', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderData)
+    });
+}
+</script>
